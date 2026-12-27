@@ -54,7 +54,7 @@ const LowCount = LiteCatalogRows.filter((Row) => Row.ShopifyBufferCartons <= 3).
 
       <div class="kpi-card-rose p-5">
         <div class="text-sm font-bold text-[#334155]">Low Buffer &amp; Sold-Out Alerts</div>
-        <div class="text-3xl font-extrabold text-[#BE123C] tabular-nums mt-1">{LowCount} SKUs</div>
+        <div class="text-3xl font-extrabold text-[#BE123C] tabular-nums mt-1">{LowCount === 1 ? "1 SKU" : `${LowCount} SKUs`}</div>
         <div class="text-xs font-bold text-[#9F1239] mt-1.5">Threshold &lt;= 3 cartons</div>
       </div>
     </section>
@@ -97,7 +97,7 @@ const LowCount = LiteCatalogRows.filter((Row) => Row.ShopifyBufferCartons <= 3).
                         alt={Row.ImageAlt}
                         width="48"
                         height="56"
-                        loading="lazy"
+                        loading="eager"
                         class="w-12 h-14 object-contain shrink-0"
                       />
                       <div>
