@@ -19,6 +19,6 @@ export const SiteConfig: LiteSiteConfig = {
   SiteUrl: "https://velora-warehouse-shopify-lite.vercel.app",
   ShowProUpgradeBanner: true,
   ProLiveDemoUrl: "https://velora-warehouse-shopify-pro.vercel.app",
-  ProUpgradeUrl: "https://polar.sh/vinhcraft-templates",
+  ProUpgradeUrl: "https://buy.polar.sh/polar_cl_z524ORIK76J1Pow7ACk3hiplgNSo5o1h0U0uo2jtds9",
   ProPriceUsd: 97,
 };

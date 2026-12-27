@@ -4,7 +4,7 @@
 
 - **Lite Live Demo (MIT Free):** [https://velora-warehouse-shopify-lite.vercel.app](https://velora-warehouse-shopify-lite.vercel.app)
 - **Full Interactive Pro Demo ($97):** [https://velora-warehouse-shopify-pro.vercel.app](https://velora-warehouse-shopify-pro.vercel.app)
-- **Unlock Velora Pro ($97 One-Time · Unlimited Client Projects):** [https://polar.sh/vinhcraft-templates](https://polar.sh/vinhcraft-templates)
+- **Unlock Velora Pro ($97 One-Time · Unlimited Client Projects):** [https://buy.polar.sh/polar_cl_z524ORIK76J1Pow7ACk3hiplgNSo5o1h0U0uo2jtds9](https://buy.polar.sh/polar_cl_z524ORIK76J1Pow7ACk3hiplgNSo5o1h0U0uo2jtds9)
 
 ---
 
