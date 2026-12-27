@@ -1,0 +1,30 @@
+---
+import { SiteConfig } from "@/Config/SiteConfig";
+
+interface Props {
+  Title?: string;
+  Description?: string;
+  CanonicalPath?: string;
+}
+
+const {
+  Title = SiteConfig.ProductName,
+  Description = SiteConfig.Tagline,
+  CanonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const BaseUrl = SiteConfig.SiteUrl.replace(/\/$/, "");
+const CleanPath = CanonicalPath.startsWith("/") ? CanonicalPath : `/${CanonicalPath}`;
+const CanonicalUrl = `${BaseUrl}${CleanPath}`;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{Title}</title>
+<meta name="description" content={Description} />
+<link rel="canonical" href={CanonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={Title} />
+<meta property="og:description" content={Description} />
+<meta property="og:url" content={CanonicalUrl} />

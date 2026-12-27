@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="veloraBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#veloraBg)"/>
+  <path d="M32 52L51.5 14H40.8L28.3 39.2L32 52Z" fill="#BAE6FD"/>
+  <path d="M12.5 14H23.6L35.7 39.2L32 52L12.5 14Z" fill="#FFFFFF"/>
+</svg>

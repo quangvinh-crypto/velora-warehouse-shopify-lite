@@ -1,0 +1,26 @@
+---
+import "@/Styles/GlobalStyles.css";
+import SeoHead from "@/Components/Seo/SeoHead.astro";
+
+interface Props {
+  Title?: string;
+  Description?: string;
+  CanonicalPath?: string;
+}
+
+const { Title, Description, CanonicalPath } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead
+      Title={Title}
+      Description={Description}
+      CanonicalPath={CanonicalPath}
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

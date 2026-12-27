@@ -1,0 +1,25 @@
+{
+  "name": "velora-warehouse-shopify-lite",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Velora Lite (MIT Starter) — Static B2B Warehouse & Shopify Inventory Dashboard Starter in Astro 5 + Tailwind CSS v4 by VinhCraft Templates",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro sync && tsc --noEmit"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/source-sans-3": "^5.2.5",
+    "@tailwindcss/vite": "^4.0.14",
+    "astro": "^5.5.2",
+    "tailwindcss": "^4.0.14"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

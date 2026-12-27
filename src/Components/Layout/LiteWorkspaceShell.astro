@@ -1,0 +1,162 @@
+---
+import { SiteConfig } from "@/Config/SiteConfig";
+import VBrandLogo from "@/Components/Brand/VBrandLogo.astro";
+import LiteUpgradeBanner from "@/Components/Layout/LiteUpgradeBanner.astro";
+
+interface Props {
+  CurrentRoute: "/" | "/inventory" | "/shopify-sync";
+}
+
+const { CurrentRoute } = Astro.props;
+
+const NavLinks = [
+  { Href: "/", Label: "Overview Snapshot" },
+  { Href: "/inventory", Label: "Warehouse & Batches" },
+  { Href: "/shopify-sync", Label: "Shopify Buffer Table" },
+] as const;
+
+const LockedProItems = [
+  "B2B Wholesale Invoices (Pro)",
+  "4-Eyes Stock Adjustments (Pro)",
+  "Supplier Portal /supplier (Pro)",
+  "4-Tier RBAC & SHA-256 Logs (Pro)",
+] as const;
+---
+
+<div class="min-h-screen flex flex-col">
+  <LiteUpgradeBanner />
+
+  <div class="flex-1 flex min-h-0">
+    <aside
+      id="lite-sidebar"
+      aria-label="Lite Warehouse Navigation"
+      class="hidden lg:flex w-[256px] shrink-0 sidebar-midnight text-white flex-col justify-between p-4 select-none"
+    >
+      <div class="space-y-5">
+        <div class="pb-3.5 border-b border-[#1A3558] flex items-center gap-3">
+          <VBrandLogo Size="md" />
+          <div>
+            <div class="font-extrabold text-lg tracking-wide leading-tight">
+              {SiteConfig.BrandTitle}
+            </div>
+            <div class="text-xs text-[#93C5FD] font-semibold">
+              {SiteConfig.BrandSubtitle}
+            </div>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5">
+          {
+            NavLinks.map((Item) => {
+              const Active = CurrentRoute === Item.Href;
+              return (
+                <a
+                  href={Item.Href}
+                  aria-current={Active ? "page" : undefined}
+                  class={`block px-3.5 py-2.5 rounded-xl text-[15px] no-underline transition-colors ${
+                    Active
+                      ? "nav-pill-active font-bold text-white"
+                      : "text-[#DBEAFE]/90 font-semibold hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {Item.Label}
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <div class="pt-3 border-t border-[#1A3558] space-y-1.5">
+          <div class="px-2 text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+            Pro Modules (${SiteConfig.ProPriceUsd})
+          </div>
+          {
+            LockedProItems.map((Label) => (
+              <a
+                href={SiteConfig.ProLiveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-[#94A3B8] hover:text-white hover:bg-white/8 no-underline"
+              >
+                <span>{Label}</span>
+                <span class="px-1.5 py-0.5 rounded bg-white/10 text-[12px] text-[#7DD3FC]">
+                  Pro
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#1A3558]">
+        <a
+          href={SiteConfig.ProUpgradeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block w-full text-center py-2.5 px-3.5 rounded-xl btn-tactile-blue text-sm font-bold no-underline"
+        >
+          Unlock Full Pro (${SiteConfig.ProPriceUsd})
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="lg:hidden sidebar-midnight text-white px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <VBrandLogo Size="sm" />
+          <span class="font-extrabold text-base">{SiteConfig.BrandTitle} · Warehouse Lite</span>
+        </div>
+        <button
+          id="lite-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="lite-mobile-nav"
+          class="px-3 py-2 rounded-lg bg-white/12 text-xs font-bold text-white"
+        >
+          Menu
+        </button>
+      </header>
+
+      <nav
+        id="lite-mobile-nav"
+        aria-label="Mobile navigation"
+        class="hidden lg:hidden bg-[#0A1D36] text-white px-4 py-3 space-y-1.5 border-b border-white/10"
+      >
+        {
+          NavLinks.map((Item) => {
+            const Active = CurrentRoute === Item.Href;
+            return (
+              <a
+                href={Item.Href}
+                aria-current={Active ? "page" : undefined}
+                class={`block px-3.5 py-2.5 rounded-xl text-sm font-bold no-underline ${
+                  Active ? "nav-pill-active text-white" : "text-[#DBEAFE]"
+                }`}
+              >
+                {Item.Label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-7 space-y-6">
+        <slot />
+      </main>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var Btn = document.getElementById("lite-menu-btn");
+    var Panel = document.getElementById("lite-mobile-nav");
+    if (Btn && Panel) {
+      Btn.addEventListener("click", function () {
+        var IsHidden = Panel.classList.contains("hidden");
+        Panel.classList.toggle("hidden", !IsHidden);
+        Btn.setAttribute("aria-expanded", IsHidden ? "true" : "false");
+      });
+    }
+  })();
+</script>

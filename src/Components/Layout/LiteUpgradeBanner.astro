@@ -1,0 +1,36 @@
+---
+import { SiteConfig } from "@/Config/SiteConfig";
+---
+
+{
+  SiteConfig.ShowProUpgradeBanner && (
+    <div class="bg-[#0F172A] text-white border-b border-white/10 text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <p class="text-[#E2E8F0] m-0">
+          <strong class="text-white">Velora Lite (MIT Starter)</strong>
+          <span class="hidden md:inline">
+            {" "}— Upgrade to Velora Pro for Dual-Portal ERP (/app + /supplier), Interactive FEFO &amp; Live Shopify Sync
+          </span>
+        </p>
+        <div class="flex items-center gap-2">
+          <a
+            href={SiteConfig.ProLiveDemoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center rounded-full bg-white/15 hover:bg-white/25 px-3.5 text-xs font-bold text-white no-underline transition-colors"
+          >
+            Pro Demo
+          </a>
+          <a
+            href={SiteConfig.ProUpgradeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-9 items-center rounded-full bg-[#38BDF8] hover:bg-[#7DD3FC] px-3.5 text-xs font-extrabold text-[#0F172A] no-underline transition-colors"
+          >
+            Unlock Pro (${SiteConfig.ProPriceUsd})
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,19 @@
+---
+interface Props {
+  Size?: "sm" | "md";
+}
+
+const { Size = "md" } = Astro.props;
+const BoxClass = Size === "sm" ? "w-9 h-9 rounded-lg" : "w-10 h-10 rounded-xl";
+const SvgClass = Size === "sm" ? "w-5 h-5" : "w-6 h-6";
+---
+
+<div
+  class={`${BoxClass} bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] border border-white/25 flex items-center justify-center shrink-0`}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 32 32" fill="none" class={SvgClass}>
+    <path d="M16 26.5L26.2 6.5H20.6L14.1 19.8L16 26.5Z" fill="#BAE6FD" />
+    <path d="M5.8 6.5H11.6L17.9 19.8L16 26.5L5.8 6.5Z" fill="#FFFFFF" />
+  </svg>
+</div>

@@ -1,0 +1,97 @@
+---
+import LiteLayout from "@/Layouts/LiteLayout.astro";
+import LiteWorkspaceShell from "@/Components/Layout/LiteWorkspaceShell.astro";
+import { LiteBatchLedgerRows } from "@/Config/LiteSampleData";
+import { SiteConfig } from "@/Config/SiteConfig";
+---
+
+<LiteLayout
+  Title="Warehouse Stock & Lot Batches — Velora Lite"
+  CanonicalPath="/inventory"
+>
+  <LiteWorkspaceShell CurrentRoute="/inventory">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+        Central Warehouse Batch &amp; Expiry Directory
+      </h1>
+      <p class="text-sm sm:text-[15px] text-[#475569] mt-1">
+        Read-only carton lot table sorted by earliest expiry date (First Expired, First Out).
+      </p>
+    </div>
+
+    <section class="bg-white border border-[#D8E5F7] ledger-shadow overflow-hidden">
+      <div class="p-5 card-header-band">
+        <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] m-0">
+          Active Rack Lots (Read-Only Lite Preview)
+        </h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-[14.5px]">
+          <thead>
+            <tr class="table-header-row">
+              <th class="py-3 px-4 font-extrabold">LOT Code</th>
+              <th class="py-3 px-4 font-extrabold">SKU &amp; Product</th>
+              <th class="py-3 px-4 font-extrabold">Rack Bin</th>
+              <th class="py-3 px-4 font-extrabold">Expiry Date</th>
+              <th class="py-3 px-4 font-extrabold text-right">Available</th>
+              <th class="py-3 px-4 font-extrabold">QC Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0]">
+            {
+              LiteBatchLedgerRows.map((Batch) => (
+                <tr class="hover:bg-[#F8FAFC]">
+                  <td class="py-3.5 px-4 font-code text-xs font-bold text-[#1D63DC]">{Batch.LotNumber}</td>
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-[#0F172A]">{Batch.ProductTitle}</div>
+                    <div class="font-code text-xs text-[#64748B]">{Batch.Sku}</div>
+                  </td>
+                  <td class="py-3.5 px-4 font-code text-xs font-bold text-[#334155]">{Batch.BinLocation}</td>
+                  <td class="py-3.5 px-4 font-code text-sm font-semibold tabular-nums">{Batch.ExpiryDate}</td>
+                  <td class="py-3.5 px-4 text-right font-extrabold tabular-nums">{Batch.Cartons} ctns</td>
+                  <td class="py-3.5 px-4">
+                    <span class="px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#6EE7B7] text-[#047857] text-xs font-bold">
+                      {Batch.QcLabel}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bg-[#0F294A] text-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="max-w-2xl space-y-1">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[#93C5FD]">
+          Pro Edition Workflow (${SiteConfig.ProPriceUsd})
+        </div>
+        <h2 class="text-xl font-extrabold m-0">
+          Need Interactive FEFO Vouchers, 4-Eyes Stock Adjustments &amp; B2B Wholesale Invoicing?
+        </h2>
+        <p class="text-sm text-[#DBEAFE] m-0">
+          Velora Pro unlocks interactive FEFO picking, manager-gated stock adjustments, printable B2B invoices, and camera barcode scanning.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a
+          href={SiteConfig.ProLiveDemoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-bold no-underline"
+        >
+          Open Pro Demo
+        </a>
+        <a
+          href={SiteConfig.ProUpgradeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#0F172A] text-sm font-extrabold no-underline"
+        >
+          Unlock Pro (${SiteConfig.ProPriceUsd})
+        </a>
+      </div>
+    </section>
+  </LiteWorkspaceShell>
+</LiteLayout>
